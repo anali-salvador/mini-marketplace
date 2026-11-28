@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.local
+
+# Next.js (no se usa aquí, por consistencia)
+.next/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
