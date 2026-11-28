@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import AnimatedBackground from '@/components/AnimatedBackground';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -22,9 +23,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className={jakarta.variable}>
-      <body className="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+      <body className="flex min-h-screen flex-col font-sans text-foreground antialiased">
+        <AnimatedBackground />
         <Navbar />
-        <main className="flex-1 bg-background">
+        <main className="flex-1">
           {children}
         </main>
         <Footer />

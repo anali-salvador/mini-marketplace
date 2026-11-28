@@ -121,9 +121,108 @@
   }
 }
 
+/* Color base mientras carga; el body queda transparente para ver el fondo animado */
+html {
+  background-color: #fff3f5;
+}
+
 body {
-  background: var(--background);
+  background: transparent;
   color: var(--foreground);
+}
+
+/* ---------- Fondo animado (AnimatedBackground) ---------- */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(135deg, #fff0f3 0%, #ffe9dc 48%, #f3e9ff 100%);
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  will-change: transform;
+  animation-duration: var(--blob-duration, 26s);
+  animation-delay: var(--blob-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.bg-blob.blob-a {
+  animation-name: blob-a;
+}
+.bg-blob.blob-b {
+  animation-name: blob-b;
+}
+.bg-blob.blob-c {
+  animation-name: blob-c;
+}
+
+/* Flotan y "cambian de forma" con escala no uniforme y rotación (solo transform) */
+@keyframes blob-a {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(8vw, 6vh, 0) rotate(35deg) scale(1.15, 0.9);
+  }
+  100% {
+    transform: translate3d(-4vw, 12vh, 0) rotate(70deg) scale(0.92, 1.12);
+  }
+}
+
+@keyframes blob-b {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(-10vw, 8vh, 0) rotate(-30deg) scale(0.9, 1.18);
+  }
+  100% {
+    transform: translate3d(-3vw, -6vh, 0) rotate(-60deg) scale(1.12, 0.94);
+  }
+}
+
+@keyframes blob-c {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(6vw, -8vh, 0) rotate(25deg) scale(1.2, 1.05);
+  }
+  100% {
+    transform: translate3d(12vw, 4vh, 0) rotate(50deg) scale(0.95, 0.85);
+  }
+}
+
+.bg-shape {
+  position: absolute;
+  border-radius: 9999px;
+  animation: shape-float var(--shape-duration, 10s) ease-in-out var(--shape-delay, 0s) infinite
+    alternate;
+}
+
+@keyframes shape-float {
+  0% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-36px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-blob,
+  .bg-shape {
+    animation: none !important;
+  }
 }
 
 @layer components {
